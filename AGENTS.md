@@ -26,10 +26,18 @@ assets, configs — with `${SKILL_DIR}` (e.g.
 
 ### 3. Skill structure
 
-Every skill has an overview of how the skill works — the process at a
-glance, not a restatement of the frontmatter's purpose — then an
-`## Steps` section holding the instruction sequence in order. These are
-the only sections; the body is a prompt for the agent, not
+Every skill's body consists of, in order:
+
+- **Overview** — the opening paragraph: how the skill works, the
+  process at a glance. No details that `## Steps` explains, for example
+  paths.
+- **`## Steps`** — the instruction sequence in order.
+- **`## Report`** — what the skill reports to the user when the work is
+  done.
+- **`## Questions`** — the questions the skill asks the user; optional,
+  present only when the skill needs any.
+
+These are the only sections; the body is a prompt for the agent, not
 documentation.
 
 ### 4. Skill metadata
@@ -43,7 +51,7 @@ Every skill's SKILL.md frontmatter carries:
 - `argument-hint` — follows CLI conventions for optionality: angle
   brackets `<...>` for required arguments, square brackets `[...]` for
   optional ones, flags before positional arguments. Example:
-  `"[--fix] <file>"`.
+  `"[--fix] <file>"`. Omitted when the skill takes no arguments.
 - `metadata.short-description` — the one-line summary shown in skill
   listings.
 

@@ -9,9 +9,8 @@ metadata:
   short-description: "Send the current branch's changes to main and push"
 ---
 
-Send the changes of the current branch to `main`. Conflicts are resolved
-on the working branch; `main` only ever moves forward, by exactly one
-squash commit, then pushes to origin.
+Syncs the current branch with `main`, advances `main` by exactly one
+squash commit, and pushes it to origin.
 
 ## Steps
 
@@ -60,12 +59,24 @@ git push origin main
 If the push is rejected, `main` moved: repeat steps 2–4 once, then stop
 and report. Never force-push.
 
-### 5. Verify and report
+### 5. Verify
 
 - `git log --oneline -1` shows the squash commit on `main`
 - `git status` reports `main` up to date with `origin/main`
-- Report to the user: the squash commit hash, conflict resolutions, push
-  result, and overall state
-- The working branch stays in place; ask the user whether to delete it.
-  Deleting with `git branch -d` fails for squash-merged work (the hashes
-  differ), so it takes `-D`; never delete it without asking.
+
+### 6. Working branch
+
+Leave the working branch in place unless the user asks to delete it.
+`git branch -d` fails for squash-merged work (the hashes differ), so
+it takes `-D`; never delete it without confirmation.
+
+## Report
+
+- The squash commit hash.
+- Conflict resolutions.
+- Push result.
+- Overall state.
+
+## Questions
+
+- Whether to delete the working branch.

@@ -10,10 +10,8 @@ metadata:
   short-description: "Check a Markdown document for style and consistency"
 ---
 
-Two layers of review: mechanical checks from markdownlint-cli2 against
-the bundled config, then judgment review of what the linter cannot see.
-Findings are reported with line numbers; fixes are applied only when
-the user asks.
+Two layers of review: mechanical checks the linter can run, then a
+judgment review of what it cannot.
 
 ## Steps
 
@@ -59,11 +57,13 @@ the user asks.
    - List style drift the linter allows but the document doesn't intend
      (e.g. mixed ordered/unordered for parallel items).
 
-4. **Report.** Output `file:line: rule — message` per finding, then a
-   short summary (total findings, how many are auto-fixable). Group
-   judgment findings separately as "Review". If the file is clean, say so.
-
-5. **Fix only when asked.** When the user asks for fixes: run with
+4. **Fix only when asked.** When the user asks for fixes: run with
    `--fix`, apply judgment fixes by editing, and re-run the linter to
    confirm zero remaining mechanical findings. Never rewrite prose the
    user didn't ask you to change.
+
+## Report
+
+- `file:line: rule — message` for each finding.
+- A summary line: total findings, and how many are auto-fixable.
+- Judgment findings grouped separately as "Review".

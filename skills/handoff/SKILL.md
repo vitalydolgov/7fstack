@@ -11,13 +11,10 @@ metadata:
   short-description: "Delegate a task to an isolated worker and send the result to the current branch"
 ---
 
-The worker runs **locally by default**; pick the remote variant only
-when the user explicitly asks to run on the remote machine (e.g.
-"handoff remote"). An unqualified "handoff" means local. The steps
-below are shared; where a step needs a different invocation, the local
-and remote variants are shown inline. The main agent owns integration;
-the worker never merges into main by itself. The worker pushes the
-branch when it finishes, so origin is the source of truth on completion.
+The worker runs locally by default; pick the remote variant only when
+the user explicitly asks to run on the remote machine. The steps are
+shared between the two; where a step needs a different invocation, the
+local and remote variants are shown inline.
 
 ## Steps
 
@@ -150,5 +147,7 @@ git merge --ff-only FETCH_HEAD
 
 If `--ff-only` fails, stop and report. Do not create a merge commit.
 
-3. Report to the user what the worker implemented, the commit local is now on
-(`git rev-parse --short HEAD`), and that nothing else was pushed.
+## Report
+
+- What the worker implemented.
+- Which commit the local repository is now on.
