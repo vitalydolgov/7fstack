@@ -19,11 +19,11 @@ the next import.
 ### 1. Resolve the paths
 
 The user passes the skill name. `${SKILL_DIR}` is this skill's
-directory (`<repo>/.agents/skills/<name>`), so the repository root is
-three levels up from it. Set `NAME` to that argument, then:
+directory. Ask git for the root of the work tree it sits in. Set
+`NAME` to that argument, then:
 
 ```bash
-REPO_ROOT="$(cd "${SKILL_DIR}/../../.." && pwd -P)"
+REPO_ROOT="$(cd "$(git -C "${SKILL_DIR}" rev-parse --show-toplevel)" && pwd -P)"
 GROK_HOME_DIR="${GROK_HOME:-$HOME/.grok}"
 SRC="$GROK_HOME_DIR/skills/$NAME"
 DEST="$REPO_ROOT/skills/$NAME"

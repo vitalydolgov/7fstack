@@ -17,18 +17,17 @@ are not reflected until the next install.
 
 ### 1. Resolve the paths
 
-`${SKILL_DIR}` is this skill's directory
-(`<repo>/.agents/skills/<name>`), so the repository root is three
-levels up from it.
+`${SKILL_DIR}` is this skill's directory. Ask git for the root of the
+work tree it sits in.
 
 ```bash
-REPO_ROOT="$(cd "${SKILL_DIR}/../../.." && pwd -P)"
+REPO_ROOT="$(cd "$(git -C "${SKILL_DIR}" rev-parse --show-toplevel)" && pwd -P)"
 GROK_HOME_DIR="${GROK_HOME:-$HOME/.grok}"
 ```
 
 `NAMES` is every directory in `$REPO_ROOT/skills` that contains a
-`SKILL.md` — the repo-local skills under `.agents/skills/` are
-deliberately excluded. Report the list before copying.
+`SKILL.md` — the repo-local skills are deliberately excluded. Report
+the list before copying.
 
 ### 2. Check the sources
 
