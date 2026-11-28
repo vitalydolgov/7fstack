@@ -15,3 +15,16 @@ SpaceXAI's agentic coding tool.
 - **markdown-style** — Check a Markdown document for style and consistency
   problems. Reports findings with line numbers and applies safe fixes on
   request.
+
+## Installing and importing skills
+
+Grok Build discovers the repo-local skills in `.agents/skills/` only
+while working in this repository:
+
+- **`/install`** — copies every skill in `skills/` into the Grok home
+  skills directory (`~/.grok/skills`). Run it after cloning to use the
+  collection; the copies are snapshots, so re-run it after the
+  collection changes. The repo-local skills themselves are not
+  installed.
+- **`/import-skill <name>`** — copies a skill from the Grok home skills
+  directory into `skills/` to bring it under version control.
