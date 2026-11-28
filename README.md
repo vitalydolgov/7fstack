@@ -16,10 +16,10 @@ SpaceXAI's agentic coding tool.
   problems. Reports findings with line numbers and applies safe fixes on
   request.
 
-## Installing and importing skills
+## Repo-local skills
 
-Grok Build discovers the repo-local skills in `.agents/skills/` only
-while working in this repository:
+These repo-local skills are available only while working in this
+repository:
 
 - **`/install`** — copies every skill in `skills/` into the Grok home
   skills directory (`~/.grok/skills`). Run it after cloning to use the
@@ -28,3 +28,7 @@ while working in this repository:
   installed.
 - **`/import-skill <name>`** — copies a skill from the Grok home skills
   directory into `skills/` to bring it under version control.
+- **`/verify [name]`** — checks the repository against its quality
+  gates, or one skill when given its name: information leaks, skill
+  paths, skill structure, skill metadata, lint, and README consistency.
+  Run it before committing.
