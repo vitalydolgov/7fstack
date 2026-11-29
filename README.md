@@ -17,8 +17,8 @@ SpaceXAI's agentic coding tool.
   with current `main`, resolve conflicts on the branch, squash the
   changes into one commit on `main`, and push to origin.
 - **markdown-style** — Check a Markdown document for style and consistency
-  problems. Reports findings with line numbers and applies safe fixes on
-  request.
+  problems, and rewrap its prose to the standard width. Reports findings
+  with line numbers and applies safe fixes on request.
 
 ## Repo-local skills
 
