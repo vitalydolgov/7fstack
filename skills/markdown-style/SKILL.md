@@ -90,10 +90,3 @@ rewrap, then a judgment review of what neither can catch.
    repo tracks the file, otherwise re-read it) — the rewrap hunks are
    mechanical; list indentation and emphasis changes are worth a skim. Never
    rewrite prose the user didn't ask you to change.
-
-## Report
-
-- `file:line: rule — message` for each markup finding.
-- Wrap check result: clean, or "paragraphs not wrapped to 80".
-- A summary line: total findings, and how many are auto-fixable.
-- Judgment findings grouped separately as "Review".

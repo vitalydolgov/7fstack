@@ -102,8 +102,3 @@ Compare each copy against its source:
 ```bash
 diff -r "$SRC" "$DEST"
 ```
-
-## Report
-
-- One status line per skill.
-- A count of installed skills at the end.

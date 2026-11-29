@@ -150,8 +150,3 @@ git merge --ff-only FETCH_HEAD
 ```
 
 If `--ff-only` fails, stop and report. Do not create a merge commit.
-
-## Report
-
-- What the worker implemented.
-- Which commit the local repository is now on.

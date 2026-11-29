@@ -65,10 +65,6 @@ For every skill in scope, the body must follow this order:
 2. **`## Preconditions`** — Optional; the conditions required before the agent
    starts. Present only when the agent needs any.
 3. **`## Steps`** — Required; the instruction sequence.
-4. **`## Report`** — Optional; what the agent reports to the user when the work
-   is done.
-5. **`## Questions`** — Optional; the questions the agent asks the user. Present
-   only when the agent needs any.
 
 No other sections are allowed. The body is a prompt for the agent, not
 documentation.
@@ -133,10 +129,3 @@ npx --yes markdownlint-cli2 \
 ```
 
 It must pass with 0 issues. Record the findings; do not fix them.
-
-## Report
-
-- Each gate that fails, with its violations at `file:line`. If no gate fails,
-  say so in one line.
-- Whether the repository is clear to commit, or the named skill passes its
-  gates.

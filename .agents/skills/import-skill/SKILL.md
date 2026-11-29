@@ -74,8 +74,3 @@ Compare the copy against its source:
 ```bash
 diff -r "$SRC" "$DEST"
 ```
-
-## Report
-
-- The skill name and its origin.
-- The diff result.

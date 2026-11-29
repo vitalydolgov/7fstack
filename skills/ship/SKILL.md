@@ -9,8 +9,8 @@ metadata:
   short-description: "Send the current branch's changes to main and push"
 ---
 
-Syncs the current branch with `main`, advances `main` by exactly one
-squash commit, and pushes it to origin.
+Syncs the current branch with `main`, advances `main` by exactly one squash
+commit, and pushes it to origin.
 
 ## Steps
 
@@ -19,8 +19,8 @@ squash commit, and pushes it to origin.
 In the main repo:
 
 - `git status --short` is clean (stop and report if not)
-- Record `BRANCH=$(git branch --show-current)` — it must not be `main`
-  (stop and report if it is)
+- Record `BRANCH=$(git branch --show-current)` — it must not be `main` (stop and
+  report if it is)
 - Record `git rev-parse --show-toplevel`
 
 ### 2. Sync the branch with current main
@@ -35,9 +35,9 @@ ambiguous. `git merge --abort` undoes a bad merge.
 
 ### 3. Squash the changes onto main
 
-Subject only, no body. Limit the subject to 50 characters (72 absolute
-max). The branch already contains `origin/main` from step 2, so the
-squash applies cleanly:
+Subject only, no body. Limit the subject to 50 characters (72 absolute max). The
+branch already contains `origin/main` from step 2, so the squash applies
+cleanly:
 
 ```bash
 git fetch origin main
@@ -47,8 +47,8 @@ git merge --squash "$BRANCH"
 git commit -m "<subject, max 50 chars>"
 ```
 
-If `--ff-only` fails because `main` moved mid-flight, repeat step 2,
-then repeat this step — once — then stop and report.
+If `--ff-only` fails because `main` moved mid-flight, repeat step 2, then repeat
+this step — once — then stop and report.
 
 ### 4. Push main to origin
 
@@ -56,8 +56,8 @@ then repeat this step — once — then stop and report.
 git push origin main
 ```
 
-If the push is rejected, `main` moved: repeat steps 2–4 once, then stop
-and report. Never force-push.
+If the push is rejected, `main` moved: repeat steps 2–4 once, then stop and
+report. Never force-push.
 
 ### 5. Verify
 
@@ -67,16 +67,5 @@ and report. Never force-push.
 ### 6. Working branch
 
 Leave the working branch in place unless the user asks to delete it.
-`git branch -d` fails for squash-merged work (the hashes differ), so
-it takes `-D`; never delete it without confirmation.
-
-## Report
-
-- The squash commit hash.
-- Conflict resolutions.
-- Push result.
-- Overall state.
-
-## Questions
-
-- Whether to delete the working branch.
+`git branch -d` fails for squash-merged work (the hashes differ), so it takes
+`-D`; never delete it without confirmation.
