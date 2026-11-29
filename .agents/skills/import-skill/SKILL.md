@@ -10,17 +10,15 @@ metadata:
   short-description: "Copy a skill from Grok home into this repository"
 ---
 
-Brings a skill from Grok home into this repository by copying it. Each
-copy is a snapshot — later edits in Grok home are not reflected until
-the next import.
+Brings a skill from Grok home into this repository by copying it. Each copy is a
+snapshot — later edits in Grok home are not reflected until the next import.
 
 ## Steps
 
 ### 1. Resolve the paths
 
-The user passes the skill name. `${SKILL_DIR}` is this skill's
-directory. Ask git for the root of the work tree it sits in. Set
-`NAME` to that argument, then:
+The user passes the skill name. `${SKILL_DIR}` is this skill's directory. Ask
+git for the root of the work tree it sits in. Set `NAME` to that argument, then:
 
 ```bash
 REPO_ROOT="$(cd "$(git -C "${SKILL_DIR}" rev-parse --show-toplevel)" && pwd -P)"
@@ -31,43 +29,43 @@ DEST="$REPO_ROOT/skills/$NAME"
 
 ### 2. Check the source
 
-If `$SRC/SKILL.md` does not exist, stop and say so. List the skills
-available in Grok home with `ls "$GROK_HOME_DIR/skills"` so the user can
-pick one.
+If `$SRC/SKILL.md` does not exist, stop and say so. List the skills available in
+Grok home with `ls "$GROK_HOME_DIR/skills"` so the user can pick one.
 
 ### 3. Check the destination
 
 Compare the resolved source and destination before changing anything:
 
+When `$DEST` exists, resolve both:
+
 ```bash
 SRC_REAL="$(cd "$SRC" && pwd -P)"
-DEST_REAL=""
-if [ -e "$DEST" ] || [ -L "$DEST" ]; then
-  DEST_REAL="$(cd "$DEST" 2>/dev/null && pwd -P)"
-fi
+DEST_REAL="$(cd "$DEST" && pwd -P)"
 ```
 
-If `DEST_REAL` equals `SRC_REAL`, stop and report that the skill is
-already tracked in this repository — nothing to copy. This protects the
-common case where `$SRC` is a symlink into this repository and the
-requested copy would otherwise delete the tracked source.
+When `$DEST` does not exist, skip this block — that is the normal first-time
+case and no confirmation is needed. When it does, ask:
 
-If `$DEST` exists and the directories differ, show the user what `$DEST`
-contains, say it will be replaced by a fresh copy of `$SRC`, and ask for
-confirmation. Do not overwrite without an answer.
+- If `DEST_REAL` equals `SRC_REAL`, stop and report that the skill is already
+  tracked in this repository — nothing to copy. This protects the common case
+  where `$SRC` is a symlink into this repository and the requested copy would
+  otherwise delete the tracked source.
+- If `$DEST` exists and the directories differ, show the user what `$DEST`
+  contains, say it will be replaced by a fresh copy of `$SRC`, and ask for
+  confirmation. Do not overwrite without an answer.
 
 ### 4. Copy the skill
 
 ```bash
-if [ -e "$DEST" ] || [ -L "$DEST" ]; then
-  rm -rf "$DEST"   # only after the user approved replacing it in step 3
-fi
+rm -rf "$DEST"
 cp -R "$SRC" "$DEST"
 ```
 
-This copies the whole skill directory, including `assets/`, `scripts/`,
-and any other files — a skill may reference its own files via
-`${SKILL_DIR}`.
+Only remove an existing destination here after the user approved the replacement
+in step 3; if `$DEST` did not exist, `rm -rf` is a no-op and the copy is clean.
+
+This copies the whole skill directory, including `assets/`, `scripts/`, and any
+other files — a skill may reference its own files via `${SKILL_DIR}`.
 
 ### 5. Verify
 

@@ -11,10 +11,10 @@ metadata:
   short-description: "Delegate a task to an isolated worker and send the result to the current branch"
 ---
 
-The worker runs locally by default; pick the remote variant only when
-the user explicitly asks to run on the remote machine. The steps are
-shared between the two; where a step needs a different invocation, the
-local and remote variants are shown inline.
+The worker runs locally by default; pick the remote variant only when the user
+explicitly asks to run on the remote machine. The steps are shared between the
+two; where a step needs a different invocation, the local and remote variants
+are shown inline.
 
 ## Steps
 
@@ -26,17 +26,20 @@ The worker sees only the brief, not this conversation.
    verbatim.
 
 2. Gather context from the running conversation, not just the codebase:
-   decisions made, constraints, rejected approaches, relevant paths,
-   commands, and the goal behind the task. Explore the codebase as needed.
+   decisions made, constraints, rejected approaches, relevant paths, commands,
+   and the goal behind the task. Explore the codebase as needed.
 
 3. Write the brief to `/tmp/$WORKTREE/handoff-brief.md`. Restate what the
    conversation established; the worker cannot ask follow-ups.
 
 ```bash
-ROOT=$(git rev-parse --show-toplevel) || { echo "not a git repository" >&2; exit 1; }
+ROOT=$(git rev-parse --show-toplevel)
 WORKTREE=$(basename "$ROOT")
 mkdir -p "/tmp/$WORKTREE"
 ```
+
+If the repository root cannot be resolved, stop — this skill must run inside a
+git repository.
 
 ### 2. Prepare the working branch
 
@@ -45,7 +48,7 @@ Get onto the working branch and sync it with origin.
 1. Get the worktree name and the current branch.
 
 ```bash
-ROOT=$(git rev-parse --show-toplevel) || { echo "not a git repository" >&2; exit 1; }
+ROOT=$(git rev-parse --show-toplevel)
 WORKTREE=$(basename "$ROOT")
 BRANCH=$(git branch --show-current)
 ```
@@ -56,40 +59,33 @@ BRANCH=$(git branch --show-current)
 git status --porcelain
 ```
 
-If it is not, warn the user that the worker sees only pushed state; proceed
-only if they confirm or the changes are irrelevant to the task.
+If it is not, warn the user that the worker sees only pushed state; proceed only
+if they confirm or the changes are irrelevant to the task.
 
 3. Switch to a working branch.
 
-If HEAD is detached, or the current branch is `main`, switch to a new
-branch derived from `WORKTREE` (`git checkout -b "$WORKTREE"`). If
-`WORKTREE` starts with a date in `YYYY-MM-DD` form, don't derive the
-branch name silently; ask the user and act on their answer. If that
-question goes unanswered, use the worktree name.
+If HEAD is detached, or the current branch is `main`, switch to a new branch
+derived from `WORKTREE` (`git checkout -b "$WORKTREE"`). If `WORKTREE` starts
+with a date in `YYYY-MM-DD` form, don't derive the branch name silently; ask the
+user and act on their answer. If that question goes unanswered, use the worktree
+name.
 
-Otherwise stay on the current branch. This branch is pushed in this section
-and fast-forwarded in the final section.
+Otherwise stay on the current branch. This branch is pushed in this section and
+fast-forwarded in the final section.
 
 4. Fetch origin. If the branch exists there and local is behind, fast-forward;
-stop if diverged.
+   stop if diverged.
 
 ```bash
 BRANCH=$(git branch --show-current)
-if git fetch origin "$BRANCH" 2>/dev/null; then
-  REMOTE_SHA=$(git rev-parse FETCH_HEAD 2>/dev/null || true)
-else
-  REMOTE_SHA=""
-fi
-LOCAL=$(git rev-parse HEAD)
-if [ -n "$REMOTE_SHA" ] && [ "$LOCAL" != "$REMOTE_SHA" ]; then
-  if git merge-base --is-ancestor HEAD "$REMOTE_SHA"; then
-    git merge --ff-only "$REMOTE_SHA"
-  elif ! git merge-base --is-ancestor "$REMOTE_SHA" HEAD; then
-    echo "local and origin/$BRANCH diverged; stop and reconcile manually" >&2
-    exit 1
-  fi
-fi
+git fetch origin "$BRANCH"
+git merge --ff-only "origin/$BRANCH"
 ```
+
+If the branch does not exist on `origin` yet, `git fetch` fails — that is fine,
+this is the first push; skip the merge and continue to step 5. If the merge is
+not a fast-forward, stop and reconcile manually — do not create a merge commit
+and do not force-push.
 
 5. Push the branch to origin.
 
@@ -102,23 +98,28 @@ git push origin "$(git branch --show-current)"
 **Local (default):** spawn a subagent with `spawn_subagent`.
 
 - `subagent_type: "programmer"` — the user-level autonomous programmer agent.
-- `isolation: "worktree"` (a Grok-managed worktree, isolated from this
-  checkout; it starts from committed state)
+
+- `isolation: "worktree"` (a Grok-managed worktree, isolated from this checkout;
+  it starts from committed state)
+
 - `background: true`
+
 - If the user passes `--model=<slug>`, pass it as an explicit `model` argument
   (it overrides the agent's model).
+
 - If the `programmer` agent is not discovered (verify via `grok inspect` or
   `/config-agents` after a restart; if missing, fall back to the default
   `general-purpose` type and rely on the standing instruction below).
+
 - The prompt is the brief file's contents, plus the standing instruction:
 
   > Work in your worktree. Implement the task. Then commit ALL changes with a
   > clear commit message, push the branch, and report the commit hash and a
   > short summary of what you did.
 
-**Remote:** source the project-root `.handoff` for the runner alias, then
-send the SSH command. The remote machine sources its own `~/.env`;
-the local side never does.
+**Remote:** source the project-root `.handoff` for the runner alias, then send
+the SSH command. The remote machine sources its own `~/.env`; the local side
+never does.
 
 ```bash
 ROOT=$(git rev-parse --show-toplevel)
@@ -136,9 +137,9 @@ ssh -o ConnectTimeout=20 "$X_RUNNER_ALIAS" \
 ### 4. Bring the changes
 
 1. Wait for the worker to finish. Locally, use `get_command_or_subagent_output`
-and do not integrate until it reports done. If it failed or left uncommitted
-changes, stop and report; do not integrate partial work. Proceed only if the
-branch was pushed.
+   and do not integrate until it reports done. If it failed or left uncommitted
+   changes, stop and report; do not integrate partial work. Proceed only if the
+   branch was pushed.
 
 2. Fetch origin and fast-forward local onto the worker's commit.
 
