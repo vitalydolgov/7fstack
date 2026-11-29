@@ -9,6 +9,10 @@ SpaceXAI's agentic coding tool.
 - **handoff** — Hand a coding task to an isolated worker and send the
   result to the current branch. Local by default; remote via SSH only
   when the user explicitly asks.
+- **handoff-setup** — Set up a remote machine as an isolated agent
+  runner: create the agent user over SSH, sync the runner scripts and
+  a filled-in configuration over SSH, and build the container image on
+  the remote.
 - **ship** — Send the changes of the current branch to `main`: sync it
   with current `main`, resolve conflicts on the branch, squash the
   changes into one commit on `main`, and push to origin.

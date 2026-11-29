@@ -116,16 +116,19 @@ git push origin "$(git branch --show-current)"
   > clear commit message, push the branch, and report the commit hash and a
   > short summary of what you did.
 
-**Remote:** check the runner alias, then send the SSH command.
+**Remote:** source the project-root `.handoff` for the runner alias, then
+send the SSH command. The remote machine sources its own `~/.env`;
+the local side never does.
 
 ```bash
-[[ -v X_RUNNER_ALIAS ]] || { echo "X_RUNNER_ALIAS is not set" >&2; exit 1; }
+ROOT=$(git rev-parse --show-toplevel)
+set -a; . "$ROOT/.handoff"; set +a
 
 REPO_URL=$(git remote get-url origin)
 BRANCH=$(git branch --show-current)
-WORKTREE=$(basename "$(git rev-parse --show-toplevel)")
+WORKTREE=$(basename "$ROOT")
 ssh -o ConnectTimeout=20 "$X_RUNNER_ALIAS" \
-  "set -a; . ~/.env || exit 1; set +a;
+  "set -a; . ~/.env; set +a;
    exec python3 ~/handoff/handoff.py --repo '$REPO_URL' --branch '$BRANCH'" \
   < "/tmp/$WORKTREE/handoff-brief.md"
 ```
