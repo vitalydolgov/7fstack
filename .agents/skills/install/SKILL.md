@@ -65,17 +65,35 @@ and ask the user once, listing them all.
 
 ### 4. Copy each skill
 
-```bash
-mkdir -p "$GROK_HOME_DIR/skills"
-if [ -e "$DEST" ] || [ -L "$DEST" ]; then
-  rm -rf "$DEST"   # unlinks a symlink; real dirs only after approval
-fi
-cp -R "$SRC" "$DEST"
-```
+For each skill, in order:
 
-This copies the whole skill directory, including `assets/`, `scripts/`,
-and any other files — a skill may reference its own files via
-`${SKILL_DIR}`.
+- Prune the skill source — `__pycache__` directories and `*.py[cod]`
+  files (gitignored build artifacts), so the installed copy matches
+  the source exactly:
+
+  ```bash
+  find "$SRC" -depth -type d -name '__pycache__' -exec rm -rf {} +
+  find "$SRC" -type f -name '*.py[cod]' -delete
+  ```
+
+- Prepare the destination — create `~/.grok/skills` and remove any
+  existing `$DEST` (a real directory only after approval; `rm -rf`
+  unlinks a symlink without touching its target):
+
+  ```bash
+  mkdir -p "$GROK_HOME_DIR/skills"
+  if [ -e "$DEST" ] || [ -L "$DEST" ]; then
+    rm -rf "$DEST"
+  fi
+  ```
+
+- Copy the skill — `cp -R` the whole directory, including `assets/`,
+  `scripts/`, and any other files; a skill may reference its own
+  files via `${SKILL_DIR}`:
+
+  ```bash
+  cp -R "$SRC" "$DEST"
+  ```
 
 ### 5. Verify
 
