@@ -2,10 +2,10 @@
 name: verify
 description: >
   Verify that this repository passes its quality gates: no information
-  leak, skill paths, skill structure, skill metadata, skill agency,
-  README consistency, lint, and happy-path inline scripts. Pass a skill
-  name to check just that skill. Use before committing, or when the user
-  asks to verify the repository or a skill.
+  leak, skill paths, skill structure, branching structure, skill metadata,
+  skill agency, README consistency, lint, and happy-path inline scripts.
+  Pass a skill name to check just that skill. Use before committing, or
+  when the user asks to verify the repository or a skill.
 argument-hint: "[name]"
 metadata:
   short-description: "Verify the repository or one skill against its gates"
@@ -36,8 +36,8 @@ With a `<name>`, the scope is that one skill, in `skills/` or in the project
 skills scope that Grok imports automatically. Check both. If only one exists, it
 is the target. If both exist, check both and say so in the report. If neither
 exists, report that no skill named `<name>` is in this repository and stop.
-Gates 2.1–2.6 then cover the target's files only, gate 2.7 applies only when the
-skill is in `skills/`, and gate 2.8 runs the whole-repository or single-target
+Gates 2.1–2.7 then cover the target's files only, gate 2.8 applies only when the
+skill is in `skills/`, and gate 2.9 runs the whole-repository or single-target
 lint.
 
 ### 2. Check the gates
@@ -69,7 +69,17 @@ For every skill in scope, the body must follow this order:
 No other sections are allowed. The body is a prompt for the agent, not
 documentation.
 
-#### 2.4 Skill metadata
+#### 2.4 Branching structure
+
+When a skill's steps branch — by detected mode, by argument, by platform — the
+branches must be declared in the overview and expressed as `#### If [<LABEL>]`
+subsections under the branching step, one subsection per branch. Use the same
+labels throughout the skill, keep the set of labels identical in every
+branching step unless a branch genuinely does not apply, and state in shared
+prose when a step applies in all modes. Branching must never appear as inline
+marker bullets.
+
+#### 2.5 Skill metadata
 
 For every skill in scope, check the frontmatter:
 
@@ -85,7 +95,7 @@ For every skill in scope, check the frontmatter:
 The fields must be mutually consistent and must be updated together when the
 skill changes.
 
-#### 2.5 Skill agency
+#### 2.6 Skill agency
 
 Review every skill in scope for wording that gives it agency. The skill is an
 instruction set; the agent performs its steps. Write actions, decisions, and
@@ -93,7 +103,7 @@ needs as instructions for the agent, or attribute them to the agent. Flag
 phrases that attribute any of them to the skill, such as "the skill asks", "the
 skill reports", "the skill installs", or "the skill needs".
 
-#### 2.6 Happy-path scripts
+#### 2.7 Happy-path scripts
 
 Every fenced script block in a skill in scope expresses intent: the happy path
 of the operation, nothing more. No error handling, no failure branches, no
@@ -104,7 +114,7 @@ failures, destructive operations — the skill describes it in prose or puts it 
 a dedicated script under `${SKILL_DIR}/scripts/` (referenced from the skill).
 The inline script is never the place for it.
 
-#### 2.7 README lists skills
+#### 2.8 README lists skills
 
 Check this only for skills in `skills/`. Each has a bullet in `README.md`,
 consistent with the skill's description in its SKILL.md frontmatter — same
@@ -112,7 +122,7 @@ purpose, same capabilities, same restrictions. The README bullet and the
 frontmatter must be updated together whenever a skill changes. Repo-local skills
 have no such requirement.
 
-#### 2.8 Lint
+#### 2.9 Lint
 
 Whole repository:
 
