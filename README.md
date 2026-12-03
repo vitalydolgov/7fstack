@@ -19,6 +19,9 @@ SpaceXAI's agentic coding tool.
 - **markdown-style** — Check a Markdown document for style and consistency
   problems, and rewrap its prose to the standard width. Reports findings
   with line numbers and applies safe fixes on request.
+- **merge-pr** — Squash-merge a GitHub pull request into its base branch:
+  read the PR, check it is open and mergeable, merge with the squash
+  method, and verify.
 
 ## Repo-local skills
 
